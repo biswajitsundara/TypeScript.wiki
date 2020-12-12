@@ -31,5 +31,10 @@ Type Script is an open source programming language developed by Microsoft.
 * Open command prompt and type `npm install -g typescript` to install type script
 * Use the command `tsc helloworld.ts` to compile/generate the java script file out of type script.
 
+
+## 5. Check Type Script is installed
+Enter the command `tsc -v` to check if type script is installed globally.
+
+
 ## Reference
 <a href="https://www.typescriptlang.org/"> https://www.typescriptlang.org/</a>
