@@ -35,6 +35,10 @@ Type Script is an open source programming language developed by Microsoft.
 ## 5. Check Type Script is installed
 Enter the command `tsc -v` to check if type script is installed globally.
 
+## 6. How to execute Type Script files
+* First compile the file using the command `tsc hello-world.ts`
+* Then run the java script file that's generated from the above command `node hello-world.js`
+
 
 ## Reference
 <a href="https://www.typescriptlang.org/"> https://www.typescriptlang.org/</a>
