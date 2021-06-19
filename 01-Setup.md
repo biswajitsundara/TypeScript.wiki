@@ -23,7 +23,13 @@
 * Open command prompt and type `npm install -g typescript` to install type script
 
 ## 5. Set Environment variable
-* Add this to PATH variable under user variables -> C:\Users\biswa\AppData\Roaming\npm\node_modules
+Add this to PATH variable under user variables -> C:\Users\biswa\AppData\Roaming\npm\node_modules
 
 ## 6. Check Type Script is installed
 Enter the command `tsc -v` to check if type script is installed globally.
+
+## Notes
+* Restart the visual studio code post installing the packages else it might not work
+* If the `tsc` or other commands don't work from visual studio code terminal then we will have to change the execution policy
+* Use the command `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+* Refer - https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.1
