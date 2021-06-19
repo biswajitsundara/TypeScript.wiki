@@ -23,6 +23,7 @@ console.log(a);
 
 ## Correct variable declaration
 This way we can specify the data type of variables and use it in type script. Please note export{} is used to avoid the error let is block scoped.
+In this example age is number so if we assign string it will throw compile time error.
 <pre>
 export{}
 let name:string = "Biswajit Sundara";
@@ -33,3 +34,30 @@ console.log(name);
 console.log(age);
 console.log(isMarried);
 </pre>
+
+## Template Literals
+We can insert the variables inside a string and that's called expression or template literals. This should be enclosed by back ticks `(``)`
+<pre>
+export{}
+let name:string = "Biswajit Sundara";
+let age:number = 21;
+const intro:string = `My name is ${name} & I am ${age} years old`;
+
+console.log(intro);
+</pre>
+This will print - My name is Biswajit Sundara & I am 21 years old
+
+## Null & Undefined
+null and undefined are also data types and can be assigned as values
+<pre>
+let n: null = null;
+let u: undefined = undefined;
+console.log(n);
+console.log(u);
+
+let n1: boolean = null;
+let u1: string = undefined;
+
+console.log(n1);
+console.log(u1);
+</pre> 
