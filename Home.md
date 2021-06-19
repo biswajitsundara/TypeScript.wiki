@@ -29,15 +29,12 @@ Type Script is an open source programming language developed by Microsoft.
 ## 4. Install Type Script
 * Type Script is the super set of Java Script. Means It has all the features from Java Script and more.
 * Open command prompt and type `npm install -g typescript` to install type script
-* Use the command `tsc helloworld.ts` to compile/generate the java script file out of type script.
 
+## 5. Set Environment variable
+* Add this to PATH variable under user variables -> C:\Users\biswa\AppData\Roaming\npm\node_modules
 
-## 5. Check Type Script is installed
+## 6. Check Type Script is installed
 Enter the command `tsc -v` to check if type script is installed globally.
-
-## 6. How to execute Type Script files
-* First compile the file using the command `tsc hello-world.ts`
-* Then run the java script file that's generated from the above command `node hello-world.js`
 
 
 ## Reference
