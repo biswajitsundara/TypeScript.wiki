@@ -21,6 +21,7 @@
 ## 4. Install Type Script
 * Type Script is the super set of Java Script. Means It has all the features from Java Script and more.
 * Open command prompt and type `npm install -g typescript` to install type script
+* This will install type script globally and all the local projects can use it
 
 ## 5. Set Environment variable
 Add this to PATH variable under user variables -> C:\Users\biswa\AppData\Roaming\npm\node_modules
