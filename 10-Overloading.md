@@ -19,7 +19,7 @@ function add(a:number,b:number,c:number):number{         //compile error: duplic
 * We can have any number of functions with different signature
 * But there should be only one function implementation.
 
-## Example -1
+## Example - 1
 <pre>
 function add(a:string, b:string):string;
 
@@ -33,7 +33,7 @@ console.log(2,3);
 console.log("Bis","Sund");
 </pre>
 
-## Example -2
+## Example - 2
 <pre>
 function add(a: number, b: number, c: number): number;
 function add(a: number, b: number): any;
