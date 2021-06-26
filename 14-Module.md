@@ -45,3 +45,19 @@ If we prefix `export` with the `module` then the whole module can be accessed ou
 
 If we prefix `export` with the `namespace` then the whole module can be accessed outside of this file.
 
+## External Module
+Here we can treat any class, function, interface as individual component and then export it to outside. Then in other files we need to import the same.
+
+<b>mod.ts</b>
+<pre>
+export const greetings = () =>{
+     console.log('Hello');
+ }
+</pre>
+
+<b>app.ts</b>
+<pre>
+import { greetings} from "./mod";
+
+greetings();
+</pre>
