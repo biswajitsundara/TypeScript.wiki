@@ -74,3 +74,9 @@ export const withdrawHdfc = async () =>{
     await dispenseCash();
 }
 </pre>
+
+## Observation
+* Before the promises, it was starting the execution but before completion it was moving to another function
+* After applying the promise, it ensures the function is completed before moving to another
+* We have used async/await here, basically we need to wait until the promise is resolved and async/await is widely used.
+* There are some other ways to handle promises, will look into these next sections.
