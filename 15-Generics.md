@@ -26,7 +26,7 @@ biswa
 
 ## Solution
 <pre>
-export const disp = <Type>(arg: Type): Type =>{
+export const disp = &lt;Type&gt;(arg: Type): Type =>{
     return arg;
 }
 
@@ -37,3 +37,98 @@ console.log(a1);
 5
 </pre>
 After using the generics, it understands that number is getting passed and number is being returned. So it complains that it can not be assigned to a string. Basically now it recognizes the type as number and that's where it solves the problem.
+
+
+## Generic Classes
+Let's say we have two systems for employees where one system is having name, id as string and another system is having name as string but id is number.
+We can definitely create two different classes but that's not the optimized solution. We can use generics and use it for different data types.
+
+<pre>
+class EmployeeInfo&lt;Type1,Type2&gt;{
+
+    private name: Type1;
+    private id: Type2;
+
+    constructor(name:Type1, id:Type2){
+        this.name = name;
+        this.id = id;
+    }
+    details(name:Type1, id:Type2): void{
+        this.name = name;
+        this.id= id;
+    }
+
+    display(){
+        console.log(this.name + ' ' + this.id);
+    }
+}
+
+export const empinfo = () =&gt;{
+    const hrdb = new EmployeeInfo&lt;string,string&gt;('defname','defid');
+    hrdb.details('Biswajit','53453');
+    hrdb.display();
+
+    const facdb = new EmployeeInfo&lt;string,number&gt;('defname',11111);
+    //facdb.details('Biswajit','53453');   //compile error
+    facdb.details('Biswajit',53453);
+    facdb.display();
+}
+
+empinfo();
+</pre>
+
+## Extend Generics
+<pre>
+class Person{
+    fname: string;
+
+    constructor(fname:string){
+        this.fname = fname;
+       
+    }
+}
+
+class Manager extends Person{
+
+}
+
+class Admin extends Person{
+
+}
+
+class HR {
+
+}
+
+const disp = &lt;Type&gt;(person : Type) : Type=&gt;{
+    return person;
+}
+
+
+export const check = () =&gt;{
+    let man = new Manager('Amit');
+    let admin = new Admin('Bis');
+    let hr = new HR();
+    
+    const foo = disp(man)
+    console.log(foo.fname);
+    
+    const foo1 = disp(admin);
+    console.log(foo1.fname);
+
+    const ab = disp(HR);   
+    console.log(hr);
+}
+
+</pre>
+
+Now lets say we want to restrict the `disp()` method to accept only classes those extend `Person` class. Which means it won't accept the `disp(hr)` as the Hr class doesn't extend the Person class.
+
+<pre>
+const disp = &lt;Type extends Person&gt;(person : Type) : Type=>{
+    return person;
+}
+
+ //const ab = disp(HR);   //compile error
+ console.log(hr);
+</pre>
