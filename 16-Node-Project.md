@@ -30,3 +30,14 @@ The created package.json file is below.
 * <b>Main</b> - The file name at the `main` key is at the entry point. That means if we run the project it will run the `index.js` Since this is typescript project, we need to have index.ts and then it will be converted to index.js
 
 * <b>Scripts</b>  - We can configure the commands in this section. For example we can configure the `start` and by running only the start command we can execute a big command 
+
+## Configure Commands
+We know that we can not run type script files and we will have to compile and then run the java script files. So lets configure these commands.
+
+<pre>
+"scripts": {
+    "start": "tsc && node src/out/index.js"
+},
+</pre>
+
+Now every time just type `npm start` and it will compile the entire project, convert all the type script files to java script files and then run the `index.js` file
