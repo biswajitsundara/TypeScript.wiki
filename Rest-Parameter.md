@@ -12,7 +12,7 @@ export const display = (...names: string[]) =>{
 }
 
 display('Amit','Amir');
-display('Hri','Sahrukh');
+display('Hri','Sahrukh','Kajol');
 </pre>
 
 ### Example 2
