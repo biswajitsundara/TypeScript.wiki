@@ -55,3 +55,15 @@ This will print the below in the correct sequence
 fetching..
 processing data
 ```
+
+## Notes
+* If we remove the await then it will not wait and we will observe asynchronous behaviour
+```console
+export const app = async () => {
+  const item = fetchDataFromAPI();
+  displayData(item);
+};
+--- OUTPUT ---
+processing [object Promise]
+fetching..
+```
