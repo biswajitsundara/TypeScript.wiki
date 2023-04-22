@@ -88,5 +88,66 @@ class WebPage {
 }
 
 const myPage = new WebPage("My Title", "This is the body text of my page.");
+```
 
+## Example 3
+```js
+function reportableClassDecorator<T extends { new (...args: any[]): {} }>(
+  constructor: T
+) {
+  return class extends constructor {
+    reportingURL = "http://www.bugreport.com";
+  } as unknown as T;
+}
+
+function logBugReport<
+  T extends { new (...args: any[]): { type: string; title: string } }
+>(constructor: T) {
+  const originalConstructor = constructor;
+
+  const newConstructor = function (...args: any[]) {
+    const instance = new originalConstructor(...args);
+    console.log(`Creating new bug report: ${instance.title}`);
+    return instance;
+  };
+
+  newConstructor.prototype = originalConstructor.prototype;
+
+  const descriptor = Object.getOwnPropertyDescriptor(
+    newConstructor.prototype,
+    "type"
+  );
+
+  if (descriptor) {
+    Object.defineProperty(newConstructor.prototype, "type", {
+      ...descriptor,
+      value: `[${descriptor.value}]`,
+    });
+  }
+
+  return newConstructor as unknown as T;
+}
+
+@reportableClassDecorator
+@logBugReport
+class BugReport {
+  type = "report";
+  title: string;
+  reportingURL: string;
+
+  constructor(t: string) {
+    this.title = t;
+  }
+
+  getReportURL() {
+    return `${this.reportingURL}/?reportType=${this.type}/?reportTitle=${this.title}`;
+  }
+}
+
+export function app() {
+  const bug = new BugReport("Needs dark mode");
+  console.log(bug.title); // Prints "Needs dark mode"
+  console.log(bug.type); // Prints "[report]"
+  console.log(bug.getReportURL()); // Prints "http://www..."
+}
 ```
