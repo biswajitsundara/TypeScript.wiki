@@ -1,22 +1,17 @@
-A decorator is a special kind of declaration that can be attached to a class declaration, method, accessor, property, or parameter. 
-* Decorators use the @ symbol followed by the decorator name to annotate or modify the behavior of the target declaration.
-* A decorator is a function that can take one, two, or three parameters depending on where it is applied. 
-
-## About Class Decorator
+A class decorator is a special kind of function that can be used to modify the behavior of a class or add metadata to it. 
 * For class decorators, the decorator function takes one parameter
 * which is the constructor function of the class being decorated.
 * A class decorator could be used to perform more complex operations, 
 * such as adding functionality to a class, modifying its behavior, or injecting dependencies.
 
-## Working of Class Decorator
-* A class decorator is a special kind of function that can be used to modify the behavior of a class or add metadata to it. 
+## How does it work?
 * A class decorator is applied to the class definition, just before the class itself is defined.
 * A class decorator is declared using the @ symbol, followed by the decorator function name, 
 * which can take the class constructor function as its argument. 
 * The decorator function can return a new constructor function or modify the existing one.
 * When the class is instantiated, the decorated constructor function is called instead of the original one.
 
-## Example
+## Example 1
 * The @logClass decorator function takes the class constructor function as its argument. 
 * The decorator function then replaces the original constructor with a new one that logs messages before and after the constructor is called.
 * When the `MyClass` class is instantiated, the new constructor function created by the decorator is called instead of the original one. 
