@@ -1,6 +1,8 @@
 A decorator is a special kind of declaration that can be attached to a class declaration, method, accessor, property, or parameter. 
 * Decorators use the @ symbol followed by the decorator name to annotate or modify the behavior of the target declaration.
 * A decorator is a function that can take one, two, or three parameters depending on where it is applied. 
+* Decorators can be applied on `class declaration`, `method`, `accessor`, `property`, `or parameter`.
+
 
 ## Example
 ```js
