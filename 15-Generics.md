@@ -2,19 +2,19 @@ Typescript has generics that allows us to parameterize `types`
 * This helps us to build reusable code components that work with different types instead of a single type
 * This shouldn't be mistaken for the `any` type
 
-## The problem
-Lets say we have one reusable method and it returns what we send. Then we can use the `any` data type here.
-<pre>
+## 1. The problem
+Lets say we have one reusable method and it returns what we send. 
+* Then we can use the `any` data type here.
+* This is the problem with any type
+* Even though we are passing number and returning number
+* we can assign to a string or any other data type
+```js
 export const display = (parm:any) : any => {
     return parm;
 }
 
 console.log(display(5));
 console.log(display('biswa'));
-
-//This is the problem with any type
-//Even though we are passing number and returning number
-//we can assign to a string or any other data type
 const a:string = display(5);
 console.log(a);
 
@@ -22,11 +22,14 @@ console.log(a);
 5
 biswa
 5
-</pre>
+```
 
-## Solution
-<pre>
-export const disp = &lt;Type&gt;(arg: Type): Type =>{
+## 2. Solution
+* After using the generics, it understands that number is getting passed and number is being returned. 
+* So it complains that it can not be assigned to a string. 
+* Basically now it recognizes the type as number and that's where it solves the problem.
+```js
+export const disp = <Type>(arg: Type): Type =>{
     return arg;
 }
 
@@ -35,9 +38,95 @@ const a1: number = disp(5);
 console.log(a1);
 ------------- OUTPUT ---------------
 5
-</pre>
-After using the generics, it understands that number is getting passed and number is being returned. So it complains that it can not be assigned to a string. Basically now it recognizes the type as number and that's where it solves the problem.
+```
 
+## 3. Generic Types
+We can create a generic template and create objects using the same.
+```js
+type myData<Type>={
+  data: Type
+}
+
+type stringData = myData<string>;
+type numberData = myData<number>;
+
+const empName:stringData = {
+  data: 'hello'
+}
+
+const age: numberData = {
+  data: 123
+}
+
+export function app(){
+  console.log(empName, age);
+}
+```
+The same is equivalent to 
+```js
+type stringData = {
+  data: string
+}
+const numberData = {
+  data: 123
+}
+```
+## 4. Generic Interface
+```js
+interface myData<K, V> {
+  key: K;
+  value: V;
+}
+
+const student: myData<number, string> = {
+  key: 1,
+  value: 'one',
+};
+
+const employee: myData<string, boolean> = {
+  key: 'enabled',
+  value: true,
+};
+
+export function app(){
+  console.log(student, employee);
+}
+```
+## 5. Generic Function
+```js
+const fetchData = <T>(url: string): Promise<T> => {
+  return fetch(`https://jsonplaceholder.typicode.com${url}`)
+    .then((response) => response.json())
+    .then((data) => data as T);
+};
+
+// Usage
+export function app(){
+  fetchData<{ userId: number; id: number, title: string, body: string }>("/posts")
+  .then((res) => {
+    console.log(res);
+    // res: { userId: number; id: number, title: string, body: string }
+  })
+  .catch((error) => {
+    console.error(error);
+  });
+}
+```
+## 6. Generics with built-in functions
+* We can use generics with built in functions like Set, Map
+* If we don't specify the type for these then it will accept any value.
+```js
+const numberSet = new Set<number>();
+numberSet.add(1);
+//numberSet.add("Hello");  not allowed
+
+const personMap = new Map<string, number>();
+personMap.set("Mark", 12);
+personMap.set("Bob", 22);
+//personMap.set(23,"Bob"); not allowed
+
+console.log(personMap);
+```
 
 ## Generic Classes
 Let's say we have two systems for employees where one system is having name, id as string and another system is having name as string but id is number.
@@ -132,3 +221,4 @@ const disp = &lt;Type extends Person&gt;(person : Type) : Type=>{
  //const ab = disp(HR);   //compile error
  console.log(hr);
 </pre>
+
